@@ -5,8 +5,6 @@ import { useNavigate } from 'react-router-dom'
 import { toast } from 'react-toastify'
 import {
   Building2,
-  CheckCircle2,
-  ClipboardList,
   Eye,
   EyeOff,
   Link2,
@@ -14,7 +12,6 @@ import {
   Shield,
   UploadCloud,
   User,
-  UsersRound,
   X
 } from 'lucide-react'
 
@@ -102,34 +99,7 @@ const RecruiterLogin = () => {
 
   return (
     <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-950/55 p-4 backdrop-blur-md'>
-      <div className='relative grid w-full max-w-5xl overflow-hidden rounded-[1.5rem] border border-slate-200 bg-white shadow-[0_30px_90px_rgba(15,23,42,0.22)] md:grid-cols-[0.95fr_1.05fr]'>
-        <div className='hidden border-r border-slate-200 bg-gradient-to-br from-white via-blue-50/70 to-cyan-50/40 p-8 text-slate-950 md:flex md:flex-col md:justify-between'>
-          <div>
-            <div className='mb-5 flex h-12 w-12 items-center justify-center rounded-2xl border border-blue-100 bg-white text-blue-700 shadow-sm'>
-              <Building2 size={24} />
-            </div>
-            <p className='section-kicker'>Recruiter workspace</p>
-            <h2 className='mt-3 text-3xl font-semibold leading-tight tracking-tight'>
-              Run hiring from a verified operating console.
-            </h2>
-            <p className='mt-4 text-sm leading-7 text-slate-600'>
-              Publish roles, review candidate resumes, and keep every applicant decision visible from one professional workspace.
-            </p>
-
-            <div className='mt-8 grid gap-3'>
-              <RecruiterSignal icon={<ClipboardList />} title='Structured postings' description='Create candidate-ready listings with clear role context.' />
-              <RecruiterSignal icon={<UsersRound />} title='Candidate pipeline' description='Review resumes, links, status, and match signals quickly.' />
-              <RecruiterSignal icon={<Shield />} title='Verified workspace' description='Work email and company review keep listings accountable.' />
-            </div>
-          </div>
-
-          <div className='mt-6 grid grid-cols-3 gap-2'>
-            <TrustMetric value='Live' label='posting tools' />
-            <TrustMetric value='AI' label='resume review' />
-            <TrustMetric value='Verified' label='workspace' />
-          </div>
-        </div>
-
+      <div className='relative w-full max-w-md overflow-hidden rounded-[1.5rem] border border-slate-200 bg-white shadow-[0_30px_90px_rgba(15,23,42,0.22)]'>
         <div className='relative flex flex-col justify-center bg-white p-7 sm:p-9'>
           <button
             onClick={() => setShowRecruiterLogin(false)}
@@ -243,28 +213,6 @@ const RecruiterLogin = () => {
     </div>
   )
 }
-
-const RecruiterSignal = ({ icon, title, description }) => (
-  <div className='flex items-start gap-3 rounded-2xl border border-slate-200 bg-white/85 p-3 shadow-sm'>
-    <div className='flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700'>
-      {React.cloneElement(icon, { size: 17 })}
-    </div>
-    <div>
-      <p className='text-sm font-bold text-slate-950'>{title}</p>
-      <p className='mt-0.5 text-xs leading-5 text-slate-500'>{description}</p>
-    </div>
-  </div>
-)
-
-const TrustMetric = ({ value, label }) => (
-  <div className='rounded-2xl border border-slate-200 bg-white/85 p-3 shadow-sm'>
-    <div className='mb-2 flex items-center gap-1.5 text-blue-700'>
-      <CheckCircle2 size={14} />
-      <span className='text-sm font-bold'>{value}</span>
-    </div>
-    <p className='text-[9px] font-bold uppercase tracking-[0.14em] text-slate-400'>{label}</p>
-  </div>
-)
 
 const Field = ({ icon, value, onChange, type, placeholder, rightElement }) => (
   <div className='premium-input flex items-center justify-between gap-3 rounded-2xl px-4 py-3.5 transition-all focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-100'>

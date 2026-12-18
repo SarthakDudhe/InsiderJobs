@@ -2,7 +2,7 @@ import React, { useContext, useEffect, useState } from 'react'
 import { AppContext } from '../context/AppContext'
 import axios from 'axios'
 import { toast } from 'react-toastify'
-import { Activity, BrainCircuit, CheckCircle2, Eye, EyeOff, Loader2, Mail, Shield, Sparkles, Target, User, X } from 'lucide-react'
+import { Eye, EyeOff, Loader2, Mail, Shield, User, X } from 'lucide-react'
 
 const UserLogin = () => {
   const [state, setState] = useState('Login')
@@ -59,34 +59,7 @@ const UserLogin = () => {
 
   return (
     <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-950/55 p-4 backdrop-blur-md'>
-      <div className='relative grid w-full max-w-5xl overflow-hidden rounded-[1.5rem] border border-slate-200 bg-white shadow-[0_30px_90px_rgba(15,23,42,0.22)] md:grid-cols-[0.95fr_1.05fr]'>
-        <div className='hidden border-r border-slate-200 bg-gradient-to-br from-white via-blue-50/70 to-cyan-50/40 p-8 text-slate-950 md:flex md:flex-col md:justify-between'>
-          <div>
-            <div className='mb-5 flex h-12 w-12 items-center justify-center rounded-2xl border border-blue-100 bg-white text-blue-700 shadow-sm'>
-              <Target size={24} />
-            </div>
-            <p className='section-kicker'>Candidate workspace</p>
-            <h2 className='mt-3 text-3xl font-semibold leading-tight tracking-tight'>
-              Keep every opportunity, resume signal, and next step in view.
-            </h2>
-            <p className='mt-4 text-sm leading-7 text-slate-600'>
-              Save roles, apply with a verified profile, track outcomes, and use resume match tools before you spend time on a posting.
-            </p>
-
-            <div className='mt-8 grid gap-3'>
-              <CandidateSignal icon={<BrainCircuit />} title='Resume match guidance' description='Compare your resume against role requirements before applying.' />
-              <CandidateSignal icon={<Activity />} title='Application pipeline' description='Track pending, accepted, and rejected applications in one place.' />
-              <CandidateSignal icon={<Sparkles />} title='Personalized discovery' description='Use profile signals to focus on stronger-match roles.' />
-            </div>
-          </div>
-
-          <div className='mt-6 grid grid-cols-3 gap-2'>
-            <TrustMetric value='Verified' label='roles' />
-            <TrustMetric value='ATS' label='resume tools' />
-            <TrustMetric value='Live' label='tracking' />
-          </div>
-        </div>
-
+      <div className='relative w-full max-w-md overflow-hidden rounded-[1.5rem] border border-slate-200 bg-white shadow-[0_30px_90px_rgba(15,23,42,0.22)]'>
         <div className='relative flex flex-col justify-center bg-white p-7 sm:p-9'>
           <button
             onClick={() => setShowUserLogin(false)}
@@ -163,28 +136,6 @@ const UserLogin = () => {
     </div>
   )
 }
-
-const CandidateSignal = ({ icon, title, description }) => (
-  <div className='flex items-start gap-3 rounded-2xl border border-slate-200 bg-white/85 p-3 shadow-sm'>
-    <div className='flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700'>
-      {React.cloneElement(icon, { size: 17 })}
-    </div>
-    <div>
-      <p className='text-sm font-bold text-slate-950'>{title}</p>
-      <p className='mt-0.5 text-xs leading-5 text-slate-500'>{description}</p>
-    </div>
-  </div>
-)
-
-const TrustMetric = ({ value, label }) => (
-  <div className='rounded-2xl border border-slate-200 bg-white/85 p-3 shadow-sm'>
-    <div className='mb-2 flex items-center gap-1.5 text-blue-700'>
-      <CheckCircle2 size={14} />
-      <span className='text-sm font-bold'>{value}</span>
-    </div>
-    <p className='text-[9px] font-bold uppercase tracking-[0.14em] text-slate-400'>{label}</p>
-  </div>
-)
 
 const Field = ({ icon, value, onChange, type, placeholder, rightElement }) => (
   <div className='premium-input flex items-center justify-between gap-3 rounded-2xl px-4 py-3.5 transition-all focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-100'>
