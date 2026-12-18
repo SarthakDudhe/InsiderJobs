@@ -20,7 +20,7 @@ const Navbar = () => {
   const navItems = [
     { label: 'Discover', path: '/', icon: Compass },
     { label: 'Jobs', path: '/opportunities', icon: BriefcaseBusiness },
-    { label: 'Applications', path: '/applications', icon: ChartNoAxesColumnIncreasing },
+    ...(userData ? [{ label: 'Applications', path: '/applications', icon: ChartNoAxesColumnIncreasing }] : []),
     { label: 'AI Assistant', path: '/ai-recommender', icon: BrainCircuit }
   ]
 
