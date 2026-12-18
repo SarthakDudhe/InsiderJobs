@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import axios from 'axios'
+import brandLogo from './assets/insiderjobs-logo.png'
 import { toast, ToastContainer } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
 import {
@@ -242,7 +243,7 @@ const App = () => {
             <div className='mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-950 text-white shadow-[0_18px_45px_rgba(15,23,42,0.22)]'>
               <ShieldAlert size={27} />
             </div>
-            <p className='admin-kicker'>InsiderJobs Admin</p>
+            <img src={brandLogo} alt='InsiderJobs' className='admin-brand-logo' />
             <h1 className='mt-2 text-3xl font-semibold tracking-tight'>Operations console</h1>
             <p className='mt-2 text-sm leading-6 text-slate-500'>Sign in to review workspaces, postings, reports, and platform health.</p>
           </div>
@@ -265,11 +266,7 @@ const App = () => {
 
       <aside className='fixed inset-y-0 left-0 z-40 hidden w-72 border-r border-slate-200 bg-white/92 px-4 py-5 shadow-[12px_0_40px_rgba(15,23,42,0.05)] backdrop-blur-xl lg:block'>
         <div className='mb-7 flex items-center gap-3 px-2'>
-          <div className='grid h-10 w-10 place-items-center rounded-2xl bg-slate-950 text-sm font-black text-white'>IJ</div>
-          <div>
-            <p className='text-sm font-bold tracking-tight'>InsiderJobs</p>
-            <p className='text-[10px] font-bold uppercase tracking-[0.16em] text-slate-400'>Admin OS</p>
-          </div>
+          <img src={brandLogo} alt='InsiderJobs' className='admin-brand-logo' />
         </div>
 
         <nav className='space-y-2'>
@@ -314,9 +311,9 @@ const App = () => {
               <div>
                 <p className='admin-kicker'>Live moderation</p>
                 <h2 className='mt-3 max-w-3xl text-3xl font-semibold leading-tight tracking-tight text-slate-950 md:text-5xl'>
-                  Review the platform without waiting on cold dashboards.
+                  Platform overview
                 </h2>
-                <p className='mt-4 max-w-2xl text-sm leading-7 text-slate-600'>Cached data appears instantly, then the console quietly revalidates companies, jobs, reports, and analytics from the admin bundle endpoint.</p>
+                <p className='mt-4 max-w-2xl text-sm leading-7 text-slate-600'>Review companies, postings, and applications across the platform.</p>
               </div>
               <div className='mt-7 grid gap-3 sm:grid-cols-4'>
                 <HeroMetric icon={<Building2 />} label='Companies' value={stats.totalCompanies} />

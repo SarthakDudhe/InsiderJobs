@@ -1,0 +1,50 @@
+.site-home { background: #fff; color: #172033; }
+.site-hero { background: #f7f8fa; border-bottom: 1px solid #e7eaf0; }
+.site-hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(36px,6vw,88px); align-items: center; padding-block: clamp(56px,7vw,104px); }
+.site-eyebrow, .site-kicker { color: #315efb; font-size: 12px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; }
+.site-eyebrow { display: flex; align-items: center; gap: 9px; }
+.site-eyebrow span { width: 7px; height: 7px; background: #315efb; border-radius: 50%; }
+.site-hero h1 { color: #14243a; font-size: clamp(40px,4.5vw,66px); line-height: 1.08; letter-spacing: -.055em; font-weight: 680; margin: 22px 0; }
+.site-hero-description { max-width: 540px; color: #667085; font-size: clamp(16px,1.5vw,19px); line-height: 1.65; }
+.site-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.product-preview { background: white; border: 1px solid #dce2eb; border-radius: 14px; box-shadow: 0 16px 40px #14243a0d; overflow: hidden; }
+.preview-header { display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #e7eaf0; padding: 18px 20px; }
+.preview-app-icon, .preview-job-icon { display: grid; place-items: center; background: #edf2ff; color: #315efb; border-radius: 9px; width: 38px; height: 38px; flex-shrink: 0; }
+.preview-header strong, .preview-header small, .preview-job strong, .preview-job small, .preview-tool strong, .preview-tool small { display: block; }
+.preview-header strong, .preview-job strong, .preview-tool strong { font-size: 14px; font-weight: 650; }
+.preview-header small, .preview-job small, .preview-tool small { color: #667085; font-size: 12px; margin-top: 3px; }
+.preview-body { padding: 20px; }
+.preview-label { display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 650; margin-bottom: 12px; }
+.preview-label a, .capability a, .ecosystem-link { color: #315efb; display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 600; }
+.preview-job, .preview-tool { display: flex; align-items: center; gap: 12px; padding: 13px 0; border-bottom: 1px solid #e7eaf0; }
+.preview-job > svg, .preview-tool > svg:last-child { margin-left: auto; color: #667085; flex-shrink: 0; }
+.preview-tool { border: 0; padding-bottom: 0; color: #315efb; }
+.preview-tool span { color: #172033; }
+.preview-empty { padding: 22px 0; color: #667085; font-size: 14px; }
+.site-capabilities { padding-block: clamp(56px,7vw,96px); }
+.site-section-heading { max-width: 700px; margin-bottom: 32px; }
+.site-section-heading h2, .site-ecosystem h2 { color: #14243a; font-size: clamp(28px,3vw,42px); font-weight: 670; letter-spacing: -.045em; line-height: 1.16; margin: 12px 0; }
+.site-section-heading > p:last-child, .site-ecosystem p:not(.site-kicker) { color: #667085; line-height: 1.65; }
+.capability-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); border-top: 1px solid #e7eaf0; }
+.capability { padding: 24px 22px 0 0; }
+.capability + .capability { border-left: 1px solid #e7eaf0; padding-left: 22px; }
+.capability-icon { color: #315efb; display: inline-flex; margin-bottom: 18px; }
+.capability h3 { font-size: 18px; font-weight: 650; letter-spacing: -.025em; }
+.capability p { font-size: 14px; line-height: 1.65; color: #667085; margin: 8px 0 16px; }
+.site-ecosystem { background: #f7f8fa; border-block: 1px solid #e7eaf0; }
+.ecosystem-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; padding-block: 36px; }
+.ecosystem-inner > div { flex: 1 1 380px; }
+.site-footer { background: #fff; }
+.site-footer-inner, .site-footer-inner > div { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
+.site-footer-inner { justify-content: space-between; padding-block: 24px; }
+.site-footer-inner p, .site-footer-inner > div { color: #667085; font-size: 13px; }
+@media (max-width: 850px) {
+  .site-hero-grid { grid-template-columns: 1fr; }
+  .capability-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .capability:nth-child(3) { border-left: 0; padding-left: 0; }
+}
+@media (max-width: 520px) {
+  .capability-grid { grid-template-columns: 1fr; }
+  .capability + .capability { border-left: 0; padding-left: 0; }
+  .capability { border-bottom: 1px solid #e7eaf0; padding-bottom: 20px; }
+}

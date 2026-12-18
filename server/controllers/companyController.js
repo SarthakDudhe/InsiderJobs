@@ -1,3 +1,4 @@
+import { groqModel } from "../config/groqModel.js";
 import Company from "../models/Company.js";
 import bcrypt from "bcryptjs";
 import {v2 as cloudinary} from 'cloudinary'
@@ -389,7 +390,7 @@ Return the result as a valid JSON object matching this structure exactly (do not
                 { role: "system", content: "You are a professional recruiting assistant. Return ONLY valid JSON." },
                 { role: "user", content: prompt }
             ],
-            model: "llama-3.3-70b-versatile",
+            model: groqModel,
             temperature: 0.3,
             response_format: { type: "json_object" }
         });

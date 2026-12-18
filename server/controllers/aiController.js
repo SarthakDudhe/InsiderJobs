@@ -1,3 +1,4 @@
+import { groqModel } from "../config/groqModel.js";
 import 'dotenv/config';
 import User from "../models/User.js";
 import axios from "axios";
@@ -130,7 +131,7 @@ export const getAIJobRecommendations = async (req, res) => {
                     content: prompt
                 }
             ],
-            model: "llama-3.3-70b-versatile", // Updated from decommissioned model
+            model: groqModel,
             temperature: 0.3,
             response_format: { type: "json_object" }
         });

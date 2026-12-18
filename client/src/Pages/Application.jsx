@@ -150,23 +150,23 @@ const Application = () => {
     <div className='min-h-screen ij-shell'>
       <Navbar />
       <main className='ij-container min-h-[65vh] py-8'>
-        <section className='mb-8 grid gap-5 lg:grid-cols-[1fr_420px] lg:items-end'>
+        <section className='candidate-welcome'>
           <div>
             <p className='section-kicker'>Career workspace</p>
-            <h1 className='mt-2 max-w-4xl text-3xl font-semibold leading-tight tracking-tight text-slate-950 md:text-5xl'>
-              Applications, resume, and follow-ups in one operating view.
-            </h1>
-            <p className='mt-4 max-w-2xl text-sm leading-7 text-slate-600 md:text-base'>
-              See your pipeline immediately from cache, then let InsiderJobs refresh profile and application data quietly in the background.
-            </p>
+            <h1>{localUser?.name ? `Welcome back, ${localUser.name.split(' ')[0]}.` : 'Your career workspace'}</h1>
+            <p>Manage your profile, resume, and application progress.</p>
           </div>
-          <div className='grid gap-3 sm:grid-cols-2'>
-            <HeroMetric icon={<Target />} label='Applications' value={metrics.total} />
-            <HeroMetric icon={<Clock3 />} label='Pending' value={metrics.pending} tone='amber' />
-            <HeroMetric icon={<CheckCircle2 />} label='Accepted' value={metrics.accepted} tone='emerald' />
-            <HeroMetric icon={<AlertTriangle />} label='Stale' value={metrics.staleApps.length} tone='rose' />
+          <div className='candidate-actions'>
+            <button className='site-button-secondary' onClick={() => navigate('/ai-recommender')}>AI assistant</button>
+            <button className='site-button-primary' onClick={() => navigate('/opportunities')}>Explore roles <ArrowRight size={16} /></button>
           </div>
         </section>
+        <div className='candidate-stats'>
+          <HeroMetric icon={<Target />} label='Applications' value={metrics.total} />
+          <HeroMetric icon={<Clock3 />} label='Pending' value={metrics.pending} tone='amber' />
+          <HeroMetric icon={<CheckCircle2 />} label='Accepted' value={metrics.accepted} tone='emerald' />
+          <HeroMetric icon={<AlertTriangle />} label='Follow up' value={metrics.staleApps.length} tone='rose' />
+        </div>
 
         <div className='grid gap-8 lg:grid-cols-[360px_1fr] lg:items-start'>
           <aside className='space-y-6 lg:sticky lg:top-24'>
@@ -213,7 +213,7 @@ const ProfileIdentityCard = ({ user, profileStrength, isEdit, resume, setResume,
       <p className='mt-2 text-sm leading-6 text-slate-600'>{user?.email || 'Connect your account to personalize applications.'}</p>
       <div className='mt-5 rounded-2xl border border-white/80 bg-white/85 p-4 shadow-sm'>
         <div className='mb-2 flex items-center justify-between text-xs font-bold'>
-          <span className='text-slate-500'>Profile strength</span>
+          <span className='text-slate-500'>Profile completion</span>
           <span className='text-slate-950'>{profileStrength}%</span>
         </div>
         <div className='h-2 overflow-hidden rounded-full bg-slate-200'>
@@ -235,10 +235,10 @@ const ProfileIdentityCard = ({ user, profileStrength, isEdit, resume, setResume,
 
       {isEdit || (user && !user.resume) ? (
         <div className='space-y-3'>
-          <label htmlFor='resumeUpload' className='flex cursor-pointer items-center justify-between rounded-2xl border border-dashed border-blue-200 bg-blue-50/70 px-4 py-4 text-sm font-bold text-blue-700'>
-            <span>{resume ? resume.name : 'Select PDF resume'}</span>
+          <label htmlFor='resumeUpload' onDragOver={e => e.preventDefault()} onDrop={e => { e.preventDefault(); const file = e.dataTransfer.files[0]; if (file?.type === 'application/pdf') setResume(file); else toast.error('Select a PDF resume') }} className='flex cursor-pointer items-center justify-between rounded-2xl border border-dashed border-blue-200 bg-blue-50/70 px-4 py-4 text-sm font-bold text-blue-700'>
+            <span>{resume ? resume.name : 'Drop a PDF or select a file'}</span>
             <UploadCloud size={18} />
-            <input id='resumeUpload' onChange={e => setResume(e.target.files[0])} type='file' hidden accept='application/pdf' />
+            <input id='resumeUpload' onChange={e => setResume(e.target.files[0])} type='file' className='sr-only' accept='application/pdf' />
           </label>
           <div className='flex gap-2'>
             <button onClick={updateResume} className='premium-button flex-1 px-4 py-3 text-sm'>Save resume</button>

@@ -1,3 +1,4 @@
+import { groqModel } from "../config/groqModel.js";
 import Job from "../models/Job.js"
 import JobApplication from "../models/JobApplication.js"
 import User from "../models/User.js"
@@ -226,7 +227,7 @@ Return the result as a valid JSON object matching this structure exactly (do not
                             { role: "system", content: "You are a professional recruiting assistant. Return ONLY valid JSON." },
                             { role: "user", content: prompt }
                         ],
-                        model: "llama-3.3-70b-versatile",
+                        model: groqModel,
                         temperature: 0.3,
                         response_format: { type: "json_object" }
                     });
@@ -353,7 +354,7 @@ ${resumeText}`;
                             { role: "system", content: "You are a professional recruiting assistant. Return ONLY valid JSON." },
                             { role: "user", content: prompt }
                         ],
-                        model: "llama-3.3-70b-versatile",
+                        model: groqModel,
                         temperature: 0.2,
                         response_format: { type: "json_object" }
                     });
@@ -465,7 +466,7 @@ Return the result as a valid JSON object matching this structure exactly (do not
                 { role: "system", content: "You are a professional recruiting assistant. Return ONLY valid JSON." },
                 { role: "user", content: prompt }
             ],
-            model: "llama-3.3-70b-versatile",
+            model: groqModel,
             temperature: 0.3,
             response_format: { type: "json_object" }
         });
@@ -559,7 +560,7 @@ Return ONLY a valid JSON object matching this schema exactly:
                 { role: "system", content: "You are a top tech recruiter and resume builder. Return ONLY valid JSON." },
                 { role: "user", content: prompt }
             ],
-            model: "llama-3.3-70b-versatile",
+            model: groqModel,
             temperature: 0.4,
             response_format: { type: "json_object" }
         });

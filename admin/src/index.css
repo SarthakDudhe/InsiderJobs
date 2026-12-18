@@ -174,3 +174,28 @@ body {
     opacity: 0.45;
   }
 }
+
+/* Shared InsiderJobs visual tokens */
+:root {
+  --admin-ink: #101828;
+  --admin-canvas: #f7f8fa;
+  --admin-line: #e7eaf0;
+  --admin-blue: #315efb;
+}
+.admin-shell { background: #f7f8fa; }
+.admin-panel, .admin-hero { background: white; border: 1px solid #e7eaf0; border-radius: 14px; box-shadow: 0 2px 6px #14243a0a; backdrop-filter: none; }
+.admin-hero { padding: 24px; }
+.admin-primary { background: #315efb; border-radius: 9px; box-shadow: none; font-weight: 650; }
+.admin-primary:hover { background: #254bd8; transform: none; }
+.admin-secondary, .admin-action, .admin-page-button { border-radius: 8px; font-weight: 600; }
+.admin-kicker { font-weight: 650; letter-spacing: .08em; }
+.admin-shell [class*="bg-gradient-to-"] { background: #f7f8fa; }
+.admin-shell [class*="shadow-["], .admin-shell [class*="backdrop-blur"] { box-shadow: none; backdrop-filter: none; }
+.admin-shell :is(.rounded-2xl,.rounded-3xl) { border-radius: 12px; }
+.admin-shell h1, .admin-shell h2 { color: #14243a; letter-spacing: -.04em; }
+:where(a,button,input,select,textarea):focus-visible { outline: 2px solid #315efb; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+.admin-brand-logo { display: block; width: 170px; height: auto; object-fit: contain; }

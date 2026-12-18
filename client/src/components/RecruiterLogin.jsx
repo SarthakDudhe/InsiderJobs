@@ -1,234 +1,103 @@
 import React, { useContext, useEffect, useState } from 'react'
-import { AppContext } from '../context/AppContext'
 import axios from 'axios'
 import { useNavigate } from 'react-router-dom'
+import { Loader2, Upload } from 'lucide-react'
 import { toast } from 'react-toastify'
-import {
-  Building2,
-  Eye,
-  EyeOff,
-  Link2,
-  Mail,
-  Shield,
-  UploadCloud,
-  User,
-  X
-} from 'lucide-react'
+import { AppContext } from '../context/AppContext'
+import { AuthDialog, AuthField } from './AuthDialog'
+
+const LogoUpload = ({ image, setImage }) => {
+  const [preview, setPreview] = useState('')
+  useEffect(() => {
+    if (!image) { setPreview(''); return }
+    const url = URL.createObjectURL(image)
+    setPreview(url)
+    return () => URL.revokeObjectURL(url)
+  }, [image])
+  return <label className='auth-logo-upload'>
+    {preview ? <img src={preview} alt='Company logo preview' /> : <Upload size={22} />}
+    <span>{image ? image.name : 'Choose company logo'}</span>
+    <input type='file' accept='image/*' className='sr-only' onChange={event => setImage(event.target.files[0] || null)} />
+  </label>
+}
 
 const RecruiterLogin = () => {
   const navigate = useNavigate()
-  const [state, setState] = useState('Login')
+  const { setShowRecruiterLogin, backendUrl, setcompanyData, setCompanyToken } = useContext(AppContext)
+  const [signUp, setSignUp] = useState(false)
+  const [logoStep, setLogoStep] = useState(false)
   const [name, setName] = useState('')
-  const [password, setPassword] = useState('')
-  const [email, setemail] = useState('')
-  const [image, setImage] = useState(false)
   const [recruiterName, setRecruiterName] = useState('')
   const [linkedin, setLinkedin] = useState('')
-  const [isTextDataSubmitted, setIsDataSubmitted] = useState(false)
-  const [showPassword, setShowPassword] = useState(false)
-  const { setShowRecruiterLogin, backendUrl, setcompanyData, setCompanyToken } = useContext(AppContext)
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [image, setImage] = useState(null)
+  const [submitting, setSubmitting] = useState(false)
 
-  const fillDemoCredentials = () => {
-    setState('Login')
-    setemail('slack@demo.com')
-    setPassword('slackpassword')
-    toast.success('Demo recruiter credentials pre-filled.')
-  }
-
-  const onSubmitHandler = async (e) => {
-    e.preventDefault()
-
-    if (state === 'Sign Up' && !isTextDataSubmitted) {
-      if (!name || !email || !password || !recruiterName || !linkedin) {
-        return toast.error('Please fill in all details.')
-      }
-      if (!linkedin.includes('linkedin.com')) {
-        return toast.error('Please enter a valid LinkedIn profile URL.')
-      }
+  const submit = async event => {
+    event.preventDefault()
+    if (submitting) return
+    if (signUp && !logoStep) {
+      if (!linkedin.includes('linkedin.com')) return toast.error('Please enter a valid LinkedIn profile URL.')
       const publicDomains = ['gmail.com', 'yahoo.com', 'outlook.com', 'hotmail.com', 'aol.com', 'icloud.com']
-      const emailDomain = email.split('@')[1]?.toLowerCase()
-      if (publicDomains.includes(emailDomain)) {
-        return toast.error('Corporate work email is required to register a company profile.')
-      }
-      return setIsDataSubmitted(true)
+      if (publicDomains.includes(email.split('@')[1]?.toLowerCase())) return toast.error('Use your corporate work email to register.')
+      setLogoStep(true)
+      return
     }
-
+    setSubmitting(true)
     try {
-      if (state === 'Login') {
-        const { data } = await axios.post(backendUrl + '/api/company/login', { email, password })
-        if (data.success) {
-          setcompanyData(data.company)
-          setCompanyToken(data.token)
-          localStorage.setItem('companyToken', data.token)
-          setShowRecruiterLogin(false)
-          navigate('/dashboard')
-        } else {
-          toast.error(data.message)
-        }
-      } else {
+      let response
+      if (signUp) {
         const formData = new FormData()
         formData.append('name', name)
         formData.append('password', password)
         formData.append('email', email)
-        formData.append('image', image)
+        if (image) formData.append('image', image)
         formData.append('recruiterName', recruiterName)
         formData.append('linkedin', linkedin)
-
-        const { data } = await axios.post(backendUrl + '/api/company/register', formData)
-        if (data.success) {
-          setcompanyData(data.company)
-          setCompanyToken(data.token)
-          localStorage.setItem('companyToken', data.token)
-          setShowRecruiterLogin(false)
-          navigate('/dashboard')
-        } else {
-          toast.error(data.message)
-        }
+        response = await axios.post(backendUrl + '/api/company/register', formData)
+      } else {
+        response = await axios.post(backendUrl + '/api/company/login', { email, password })
       }
+      const { data } = response
+      if (data.success) {
+        setcompanyData(data.company)
+        setCompanyToken(data.token)
+        localStorage.setItem('companyToken', data.token)
+        setShowRecruiterLogin(false)
+        navigate('/dashboard')
+      } else toast.error(data.message)
     } catch (error) {
-      toast.error(error.message)
-    }
+      toast.error(error.response?.data?.message || error.message)
+    } finally { setSubmitting(false) }
   }
 
-  useEffect(() => {
-    document.body.style.overflow = 'hidden'
-    return () => {
-      document.body.style.overflow = 'unset'
-    }
-  }, [])
+  const switchMode = () => { setSignUp(!signUp); setLogoStep(false) }
+  const fillDemo = () => { setEmail('slack@demo.com'); setPassword('slackpassword') }
 
-  return (
-    <div className='fixed inset-0 z-50 flex items-center justify-center bg-slate-950/55 p-4 backdrop-blur-md'>
-      <div className='relative w-full max-w-md overflow-hidden rounded-[1.5rem] border border-slate-200 bg-white shadow-[0_30px_90px_rgba(15,23,42,0.22)]'>
-        <div className='relative flex flex-col justify-center bg-white p-7 sm:p-9'>
-          <button
-            onClick={() => setShowRecruiterLogin(false)}
-            className='absolute right-5 top-5 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-slate-100 text-slate-500 transition-colors hover:bg-slate-200 hover:text-slate-900'
-            aria-label='Close recruiter login'
-          >
-            <X size={18} />
-          </button>
-
-          <form onSubmit={onSubmitHandler} className='w-full'>
-            <div className='mb-6 pr-8'>
-              <p className='section-kicker mb-2.5'>Recruiter {state}</p>
-              <h1 className='text-3xl font-semibold tracking-tight text-slate-950'>
-                {state === 'Login' ? 'Welcome back to hiring ops.' : 'Create a verified workspace.'}
-              </h1>
-              <p className='mt-2 text-sm leading-6 text-slate-500'>
-                {state === 'Login' ? 'Sign in to manage postings, candidates, and application decisions.' : 'Set up your company profile so candidates see a trusted hiring team.'}
-              </p>
-            </div>
-
-            {state === 'Login' && (
-              <div className='mb-5 rounded-2xl border border-blue-100 bg-blue-50/70 p-4 transition-all hover:bg-blue-50'>
-                <div className='flex items-center justify-between gap-3'>
-                  <div>
-                    <p className='text-xs font-bold uppercase tracking-[0.14em] text-blue-700'>Demo workspace</p>
-                    <p className='mt-0.5 text-[11px] leading-relaxed text-slate-500'>Skip registering and test the workspace immediately.</p>
-                  </div>
-                  <button
-                    type='button'
-                    onClick={fillDemoCredentials}
-                    className='cursor-pointer text-nowrap rounded-xl bg-blue-600 px-3.5 py-1.5 text-xs font-extrabold text-white shadow-sm transition-all hover:bg-blue-700 active:scale-95'
-                  >
-                    Quick fill
-                  </button>
-                </div>
-              </div>
-            )}
-
-            {state === 'Sign Up' && isTextDataSubmitted ? (
-              <div className='flex flex-col items-center gap-4 py-4'>
-                <label htmlFor='image' className='cursor-pointer'>
-                  <div className='flex h-24 w-24 items-center justify-center overflow-hidden rounded-3xl border-2 border-dashed border-blue-200 bg-blue-50/70 transition-all hover:border-blue-500'>
-                    {image ? <img className='h-full w-full object-cover' src={URL.createObjectURL(image)} alt='Preview' /> : <UploadCloud className='text-slate-400' size={30} />}
-                  </div>
-                  <input onChange={e => setImage(e.target.files[0])} type='file' id='image' hidden />
-                </label>
-                <div className='text-center'>
-                  <p className='text-sm font-extrabold text-slate-700'>Upload company logo</p>
-                  <p className='mt-1 max-w-xs text-xs leading-5 text-slate-500'>This appears on candidate-facing listings and company signal cards.</p>
-                </div>
-              </div>
-            ) : (
-              <div className='space-y-3.5'>
-                {state !== 'Login' && (
-                  <>
-                    <Field icon={<Building2 />} value={name} onChange={setName} type='text' placeholder='Company name' />
-                    <Field icon={<User />} value={recruiterName} onChange={setRecruiterName} type='text' placeholder='Recruiter full name' />
-                    <Field icon={<Link2 />} value={linkedin} onChange={setLinkedin} type='text' placeholder='LinkedIn profile URL' />
-                  </>
-                )}
-                <Field icon={<Mail />} value={email} onChange={setemail} type='email' placeholder='Work email address' />
-                <Field
-                  icon={<Shield />}
-                  value={password}
-                  onChange={setPassword}
-                  type={showPassword ? 'text' : 'password'}
-                  placeholder='Password'
-                  rightElement={
-                    <button
-                      type='button'
-                      onClick={() => setShowPassword(!showPassword)}
-                      className='text-slate-400 transition-colors hover:text-slate-600 focus:outline-none'
-                    >
-                      {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
-                    </button>
-                  }
-                />
-              </div>
-            )}
-
-            {state === 'Login' && (
-              <div className='mt-3.5 text-right'>
-                <p className='inline-block cursor-pointer text-xs font-extrabold text-blue-600 hover:underline'>Forgot password?</p>
-              </div>
-            )}
-
-            <button type='submit' className='premium-button mt-5 w-full cursor-pointer py-3.5 shadow-sm'>
-              {state === 'Login' ? 'Open recruiter console' : isTextDataSubmitted ? 'Create workspace' : 'Continue setup'}
-            </button>
-
-            <div className='pt-5 text-center'>
-              {state === 'Login' ? (
-                <p className='text-sm font-medium text-slate-500'>
-                  Do not have an account?{' '}
-                  <span onClick={() => setState('Sign Up')} className='cursor-pointer font-extrabold text-blue-600 hover:underline'>
-                    Create workspace
-                  </span>
-                </p>
-              ) : (
-                <p className='text-sm font-medium text-slate-500'>
-                  Already have an account?{' '}
-                  <span onClick={() => setState('Login')} className='cursor-pointer font-extrabold text-blue-600 hover:underline'>
-                    Sign in
-                  </span>
-                </p>
-              )}
-            </div>
-          </form>
-        </div>
-      </div>
-    </div>
-  )
+  return <AuthDialog onClose={() => setShowRecruiterLogin(false)}>
+    <h1 id='auth-dialog-title' className='auth-title'>{logoStep ? 'Company logo' : signUp ? 'Create a workspace' : 'Recruiter sign in'}</h1>
+    <p className='auth-description'>{logoStep ? 'Add a logo for your company profile.' : signUp ? 'Enter your company and recruiter details to get started.' : 'Access your hiring workspace and manage your postings.'}</p>
+    <form onSubmit={submit}>
+      {logoStep ? <LogoUpload image={image} setImage={setImage} /> : <div className='auth-fields'>
+        {signUp && <>
+          <AuthField placeholder='Company name' type='text' value={name} onChange={setName} />
+          <AuthField placeholder='Recruiter full name' type='text' value={recruiterName} onChange={setRecruiterName} />
+          <AuthField placeholder='LinkedIn profile URL' type='text' value={linkedin} onChange={setLinkedin} />
+        </>}
+        <AuthField placeholder='Work email address' type='email' value={email} onChange={setEmail} />
+        <AuthField placeholder='Password' type='password' value={password} onChange={setPassword} autoComplete={signUp ? 'new-password' : 'current-password'} />
+      </div>}
+      <button className='auth-submit' type='submit' disabled={submitting}>
+        {submitting && <Loader2 size={17} className='animate-spin' />}{logoStep ? 'Create workspace' : signUp ? 'Continue' : 'Sign in'}
+      </button>
+    </form>
+    {logoStep ? <p className='auth-switch'><button type='button' className='auth-link' onClick={() => setLogoStep(false)}>Back to details</button></p> :
+      <p className='auth-switch'>{signUp ? 'Already have a workspace?' : 'New to InsiderJobs?'}{' '}
+        <button type='button' className='auth-link' onClick={switchMode}>{signUp ? 'Sign in' : 'Create workspace'}</button>
+      </p>}
+    {!signUp && <p className='auth-demo'><button type='button' onClick={fillDemo}>Use demo credentials</button></p>}
+  </AuthDialog>
 }
-
-const Field = ({ icon, value, onChange, type, placeholder, rightElement }) => (
-  <div className='premium-input flex items-center justify-between gap-3 rounded-2xl px-4 py-3.5 transition-all focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-100'>
-    <div className='flex flex-1 items-center gap-3'>
-      {React.cloneElement(icon, { size: 17, className: 'text-slate-400' })}
-      <input
-        className='w-full bg-transparent text-sm font-semibold text-slate-800 outline-none placeholder:text-slate-400'
-        onChange={e => onChange(e.target.value)}
-        value={value}
-        type={type}
-        placeholder={placeholder}
-        required
-      />
-    </div>
-    {rightElement}
-  </div>
-)
 
 export default RecruiterLogin

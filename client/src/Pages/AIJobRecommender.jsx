@@ -101,21 +101,10 @@ const AIJobRecommender = () => {
     <div className='min-h-screen ij-shell'>
       <Navbar />
       <main className='ij-container py-10'>
-        <section className='mb-8 grid gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:items-end'>
-          <div>
-            <p className='section-kicker'>AI career assistant</p>
-            <h1 className='mt-2 max-w-4xl text-3xl font-semibold leading-tight tracking-tight text-slate-950 md:text-5xl'>
-              A focused workspace for resume-aware job discovery.
-            </h1>
-            <p className='mt-4 max-w-2xl text-sm leading-7 text-slate-600 md:text-base'>
-              InsiderJobs reads your candidate context, extracts useful signals, and turns them into live role recommendations you can refine.
-            </p>
-          </div>
-          <div className='grid gap-3 sm:grid-cols-3 lg:grid-cols-1'>
-            <AssistantMetric icon={<BrainCircuit />} label='Context' value={userData?.resume ? 'Ready' : 'Resume needed'} />
-            <AssistantMetric icon={<Target />} label='Signals' value={keywords.length ? keywords.length : 'Auto'} tone='emerald' />
-            <AssistantMetric icon={<Briefcase />} label='Results' value={recommendations?.jobs?.length || 0} tone='cyan' />
-          </div>
+        <section className='workspace-heading ai-heading'>
+          <p className='section-kicker'>AI assistant</p>
+          <h1>Resume intelligence</h1>
+          <p>Generate opportunities from your resume and refine the results with your own keywords.</p>
         </section>
 
         {cached?.recommendations && recommendations && (
@@ -362,7 +351,7 @@ const RecommendationsList = ({ recommendations }) => (
                   <h4 className='text-lg font-bold text-slate-950 transition-colors group-hover:text-blue-700'>{job.title}</h4>
                   <p className='font-semibold text-slate-600'>{job.company}</p>
                   <div className='mt-2 flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-500'>
-                    <span className='inline-flex items-center gap-1'><MapPin size={13} /> {job.location || 'Remote'}</span>
+                    {job.location && <span className='inline-flex items-center gap-1'><MapPin size={13} /> {job.location}</span>}
                     {job.type && <span>{job.type}</span>}
                     {job.salary && <span className='text-emerald-700'>{job.salary}</span>}
                   </div>

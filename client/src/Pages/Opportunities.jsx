@@ -7,9 +7,7 @@ const Opportunities = () => {
     return (
         <div className='min-h-screen ij-shell'>
             <Navbar />
-            <div className='pt-8'>
-                <JobListing />
-            </div>
+            <JobListing />
             <Footer />
         </div>
     )
